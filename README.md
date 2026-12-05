@@ -1,60 +1,50 @@
-# Thanay Bodda — 3D Portfolio
+# Thanay Bodda | Portfolio
 
-Personal portfolio of **Thanay Bodda** — AI undergraduate at SVNIT building
-intelligent systems: recommender-systems research, AI platforms and full-stack web apps.
+I'm an AI undergraduate at SVNIT and a full-stack developer. This portfolio brings together my web applications, applied machine learning projects, and research on movie recommendation systems. It also covers my work as Cloud Computing Lead at GDGC SVNIT and my hackathon results.
 
-An interactive 3D / WebGL experience built with React, TypeScript, and Three.js.
+[Résumé](https://drive.google.com/drive/folders/1nutWEfVDLMc-x0GFgavIfWIWdKBs_poI?usp=sharing) · [LinkedIn](https://www.linkedin.com/in/thanay-bodda-b0972b170/) · [GitHub](https://github.com/thanay2007)
 
-**Sections:** Landing · About · What I Do · Tech Stack · Work · Career · Contact
+## Selected projects
 
-## Tech Stack
+| Project | What it does |
+| --- | --- |
+| [Sentinel](https://github.com/thanay2007/Sentinel) | Analyzes sentiment in social media posts across languages and includes a multilingual voice assistant. |
+| [CodeLens](https://github.com/thanay2007/CodeLens) | Helps developers understand a repository through a file explorer, architecture diagrams, and source-grounded answers. |
+| [Rabuste](https://github.com/ArnavB11/GWOC-26-MOGS) | A café storefront with a menu, cart, simulated checkout, and an AI menu assistant. |
+| [Omni](https://github.com/ArnavB11/recommender-systems) | Re-ranks movie recommendations to balance personalized novelty, serendipity, and fair exposure. |
+| [Verifex](https://github.com/thanay2007/Verifex) | Highlights possible edits in PDFs and images, and checks uploaded copies against signed issuer records. |
 
-- [React 18](https://react.dev/) + TypeScript + [Vite](https://vitejs.dev/)
-- [Three.js](https://threejs.org/) / WebGL via `@react-three/fiber` + `drei`
-- GSAP (ScrollTrigger) animations, Lenis smooth scrolling
-- React Router
+The home page features a scroll-animated 3D character and a portrait layout on smaller screens. The full project gallery lives at `/myworks`. The `/play` page has a chess demo and a portfolio Q&A assistant.
 
-## Getting Started
+## Run locally
 
-```bash
-npm install
-npm run dev          # http://localhost:5173
+Use Node.js 22 and npm. From the project folder, run:
+
+```sh
+npm ci
+npm run dev
 ```
 
-```bash
-npm run build        # production build to dist/
-npm run preview      # serve the production build
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). To enable the Q&A assistant, copy [`.env.example`](.env.example) to `.env.local`, set `GROQ_API_KEY`, and restart the server. The frontend and chess demo run without the key.
+
+```sh
+npm run build
+npm run preview
 ```
 
-For local chat, set `GROQ_API_KEY` in `.env.local`. For a Vercel deployment, set the same server-side environment variable in the project settings.
+## How it's built
 
-## Project Structure
+- React, TypeScript, and Vite for the site, with React Router for navigation.
+- Three.js, GSAP, and Lenis for the 3D scene and scroll animations.
+- chess.js and the bundled RedoxChess worker for the chess demo.
+- A server-side [chat endpoint](api/chat.js) calls Groq. The browser sends questions to `/api/chat`.
 
-```
-src/
-  components/     # page sections (Landing, About, Work, Contact, ...)
-    Character/    # 3D character scene, loaders and animation utils
-    styles/       # per-component CSS
-  pages/          # standalone routes (MyWorks, Play)
-  context/        # React contexts
-  utils/          # helpers
-  config.ts       # ← all portfolio content lives here
-public/
-  models/         # 3D character model (Draco-compressed)
-  draco/          # Draco decoder (required by the model loader)
-  images/         # project images
-  video/          # background video
-api/              # serverless endpoint for the chat feature
-```
+Most portfolio copy and project links live in [`src/config.ts`](src/config.ts). The skills cards are in [`TechStackNew.tsx`](src/components/TechStackNew.tsx).
 
-To update portfolio content (name, about, projects, experience, skills, socials),
-edit [`src/config.ts`](src/config.ts).
+## Deployment
 
-## Credits
+[`vercel.json`](vercel.json) configures the Vite build and direct navigation to the gallery and play pages. Use `main` as the production branch. Set `GROQ_API_KEY` in Vercel's server-side environment variables to enable the hosted assistant.
 
-Built on the open-source [3D developer portfolio template](https://github.com/red1-for-hek/portfolio-website)
-by Redoyanul Haque, used under the MIT License (see [LICENSE](LICENSE)).
+## Credits and license
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+The 3D site is adapted from [Redoyanul Haque's portfolio template](https://github.com/red1-for-hek/portfolio-website). See the [MIT License](LICENSE).
