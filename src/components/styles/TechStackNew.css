@@ -208,22 +208,26 @@
   }
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 640px) {
   .techstack-content h2 {
     font-size: 36px;
   }
   
   .techstack-pyramid {
-    gap: 6px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
   }
-  
+
   .techstack-row {
-    gap: 6px;
+    display: contents;
   }
   
   .techstack-item {
-    width: 40px;
-    height: 50px;
+    box-sizing: border-box;
+    width: 62px;
+    height: 66px;
     padding: 5px;
     border-radius: 8px;
   }
@@ -234,8 +238,8 @@
   }
   
   .techstack-item span {
-    font-size: 6px;
-    max-width: 38px;
+    font-size: 9px;
+    max-width: 52px;
     margin-top: 3px;
   }
 }
