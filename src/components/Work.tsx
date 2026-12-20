@@ -34,12 +34,7 @@ const Work = () => {
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
-        <div className="work-heading">
-          <h2>My <span>Work</span></h2>
-          <a href="/myworks" className="see-all-btn" data-cursor="disable">
-            See all works <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <h2>My <span>Work</span></h2>
         <div className="work-flex">
           {config.projects.filter((project) => project.featured).map((project) => (
             <div className="work-box" key={project.id}>
@@ -58,6 +53,11 @@ const Work = () => {
               />
             </div>
           ))}
+          <div className="work-box work-gallery-slide">
+            <a href="/myworks" className="see-all-btn" data-cursor="disable">
+              See all works <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

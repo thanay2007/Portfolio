@@ -90,7 +90,7 @@ export const config = {
             featured: true,
             category: "ML Infrastructure / Inference",
             technologies: "ONNX Runtime, FastAPI, Python, Next.js",
-            image: "/images/modelserve-cover.png",
+            image: "/images/modelserve-cover.webp",
             repository: "https://github.com/thanay2007/ModelServe",
             description: "Serves ONNX models over HTTP and batches compatible requests around their deadlines. A web console shows scheduling decisions, benchmarks, and predicted versus measured latency."
         },

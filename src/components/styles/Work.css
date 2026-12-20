@@ -1,13 +1,5 @@
-.work-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-block: clamp(48px, 8vh, 100px) clamp(20px, 4vh, 32px);
-}
-
 .work-section h2 {
-  margin: 0;
+  margin-block: clamp(48px, 8vh, 100px) clamp(20px, 4vh, 32px);
   font-size: 70px;
   font-weight: 500;
 }
@@ -307,9 +299,6 @@
 
   .work-section h2 {
     font-size: 36px;
-  }
-
-  .work-heading {
     margin-block-start: 32px;
   }
 
@@ -351,4 +340,12 @@
   .work-box { width: auto; padding: 1.5rem; gap: 1.25rem; }
   .work-flex .work-box:nth-child(even) { flex-direction: column; }
   .work-flex::before, .work-flex::after { display: none; }
+}
+
+.work-box.work-gallery-slide {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  border: 0;
 }
