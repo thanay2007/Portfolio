@@ -1,6 +1,5 @@
 import * as THREE from "three";
-import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
-import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
+import { DRACOLoader, GLTFLoader } from "three-stdlib";
 import { decryptFile } from "./decrypt";
 
 const setCharacter = (
@@ -13,50 +12,41 @@ const setCharacter = (
   dracoLoader.setDecoderPath("/draco/");
   loader.setDRACOLoader(dracoLoader);
 
-  const loadCharacter = () => {
-    return new Promise<GLTF | null>(async (resolve, reject) => {
-      try {
-        const encryptedBlob = await decryptFile(
-          "/models/character.enc",
-          "Character3D#@"
-        );
-        const blobUrl = URL.createObjectURL(new Blob([encryptedBlob]));
+  const loadCharacter = async (signal: AbortSignal) => {
+    let blobUrl: string | undefined;
+    try {
+      const encryptedBlob = await decryptFile(
+        "/models/character.enc",
+        "Character3D#@"
+      );
+      signal.throwIfAborted();
+      blobUrl = URL.createObjectURL(new Blob([encryptedBlob]));
 
-        let character: THREE.Object3D;
-        loader.load(
-          blobUrl,
-          async (gltf) => {
-            character = gltf.scene;
-            await renderer.compileAsync(character, camera, scene);
-            character.traverse((child: any) => {
-              if (child.isMesh) {
-                const mesh = child as THREE.Mesh;
-                child.castShadow = false;
-                child.receiveShadow = false;
-                mesh.frustumCulled = true;
-                if (mesh.material && !Array.isArray(mesh.material)) {
-                  (mesh.material as THREE.ShaderMaterial).precision = 'mediump';
-                }
-              }
-            });
-            resolve(gltf);
-            setCharTimeline(character, camera);
-            setAllTimeline();
-            character!.getObjectByName("footR")!.position.y = 3.36;
-            character!.getObjectByName("footL")!.position.y = 3.36;
-            dracoLoader.dispose();
-          },
-          undefined,
-          (error) => {
-            console.error("Error loading GLTF model:", error);
-            reject(error);
+      const gltf = await loader.loadAsync(blobUrl);
+      signal.throwIfAborted();
+
+      const character = gltf.scene;
+      await renderer.compileAsync(character, camera, scene);
+      character.traverse((child) => {
+        if (child instanceof THREE.Mesh) {
+          child.castShadow = false;
+          child.receiveShadow = false;
+          child.frustumCulled = true;
+          if (child.material && !Array.isArray(child.material)) {
+            child.material.precision = "mediump";
           }
-        );
-      } catch (err) {
-        reject(err);
-        console.error(err);
+        }
+      });
+
+      for (const name of ["footR", "footL"]) {
+        const foot = character.getObjectByName(name);
+        if (foot) foot.position.y = 3.36;
       }
-    });
+      return gltf;
+    } finally {
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      dracoLoader.dispose();
+    }
   };
 
   return { loadCharacter };

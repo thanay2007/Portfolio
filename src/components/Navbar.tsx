@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { type MouseEvent, useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
@@ -11,64 +11,56 @@ export let lenis: Lenis | null = null;
 
 const Navbar = () => {
   useEffect(() => {
-    // Initialize Lenis smooth scroll
-    lenis = new Lenis({
-      duration: 1.7,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1.7,
-      touchMultiplier: 2,
-      infinite: false,
-    });
+    const desktop = window.matchMedia("(min-width: 1025px)");
+    let frame: number;
 
-    // Start paused
-    lenis.stop();
-
-    // Handle smooth scroll animation frame
-    function raf(time: number) {
-      lenis?.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    // Handle navigation links
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          // Only intercept in-page anchor links; let external links
-          // (e.g. the traditional-version switch) navigate normally.
-          if (section && lenis) {
-            e.preventDefault();
-            const target = document.querySelector(section) as HTMLElement;
-            if (target) {
-              lenis.scrollTo(target, {
-                offset: 0,
-                duration: 1.5,
-              });
-            }
-          }
-        }
-      });
-    });
-
-    // Handle resize
-    window.addEventListener("resize", () => {
-      lenis?.resize();
-    });
-
-    return () => {
+    function stopScrolling() {
+      cancelAnimationFrame(frame);
       lenis?.destroy();
+      lenis = null;
+    }
+
+    function syncScrolling() {
+      stopScrolling();
+      if (!desktop.matches) return;
+
+      const scroll = new Lenis({
+        duration: 1.7,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 1.7,
+        touchMultiplier: 2,
+      });
+      lenis = scroll;
+      if (!document.querySelector(".main-active")) scroll.stop();
+
+      function raf(time: number) {
+        scroll.raf(time);
+        frame = requestAnimationFrame(raf);
+      }
+      frame = requestAnimationFrame(raf);
+    }
+
+    syncScrolling();
+    desktop.addEventListener("change", syncScrolling);
+    return () => {
+      desktop.removeEventListener("change", syncScrolling);
+      stopScrolling();
     };
   }, []);
+
+  function scrollToSection(event: MouseEvent<HTMLAnchorElement>) {
+    if (!lenis || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    lenis.scrollTo(target, { duration: 1.5 });
+  }
+
   return (
     <>
-      <div className="header">
+      <nav className="header" aria-label="Main navigation">
         <a href="/#" className="navbar-title" data-cursor="disable">
           TB
         </a>
@@ -81,22 +73,22 @@ const Navbar = () => {
         </a>
         <ul>
           <li>
-            <a data-href="#about" href="#about">
+            <a href="#about" onClick={scrollToSection}>
               <HoverLinks text="ABOUT" />
             </a>
           </li>
           <li>
-            <a data-href="#work" href="#work">
+            <a href="#work" onClick={scrollToSection}>
               <HoverLinks text="WORK" />
             </a>
           </li>
           <li>
-            <a data-href="#contact" href="#contact">
+            <a href="#contact" onClick={scrollToSection}>
               <HoverLinks text="CONTACT" />
             </a>
           </li>
         </ul>
-      </div>
+      </nav>
 
       <div className="landing-circle1"></div>
       <div className="landing-circle2"></div>

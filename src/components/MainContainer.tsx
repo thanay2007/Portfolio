@@ -1,4 +1,5 @@
-import { PropsWithChildren, useEffect, useState } from "react";
+import { PropsWithChildren, useEffect } from "react";
+import { useLoading } from "../context/LoadingProvider";
 import About from "./About";
 import Achievements from "./Achievements";
 import Career from "./Career";
@@ -7,7 +8,6 @@ import Research from "./Research";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
-import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import TechStackNew from "./TechStackNew";
@@ -15,31 +15,33 @@ import CallToAction from "./CallToAction";
 import setSplitText from "./utils/splitText";
 
 const MainContainer = ({ children }: PropsWithChildren) => {
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(
-    window.innerWidth > 1024
-  );
-  const [isMobile] = useState<boolean>(window.innerWidth <= 768);
+  const { isLoading } = useLoading();
 
   useEffect(() => {
-    const resizeHandler = () => {
-      setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
-    };
-    resizeHandler();
-    window.addEventListener("resize", resizeHandler);
+    let mounted = true;
+    setSplitText();
+    void document.fonts.ready.then(() => {
+      if (mounted) setSplitText();
+    });
+    window.addEventListener("resize", setSplitText);
     return () => {
-      window.removeEventListener("resize", resizeHandler);
+      mounted = false;
+      window.removeEventListener("resize", setSplitText);
     };
-  }, [isDesktopView]);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoading) {
+      import("./utils/initialFX").then(({ initialFX }) => initialFX());
+    }
+  }, [isLoading]);
 
   return (
     <div className="container-main">
       <Cursor />
       <Navbar />
-      <SocialIcons />
-      {isDesktopView && !isMobile && children}
       <div className="container-main">
-        <Landing />
+        <Landing>{children}</Landing>
         <About />
         <WhatIDo />
         <Career />

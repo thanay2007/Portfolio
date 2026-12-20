@@ -60,22 +60,22 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href={config.contact.github} target="_blank" rel="noopener noreferrer">
+          <a href={config.contact.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href={config.contact.linkedin} target="_blank" rel="noopener noreferrer">
+          <a href={config.contact.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href={config.contact.leetcode} target="_blank" rel="noopener noreferrer">
+          <a href={config.contact.leetcode} aria-label="LeetCode" target="_blank" rel="noopener noreferrer">
             <SiLeetcode />
           </a>
         </span>
       </div>
-      <a className="resume-button" href="https://drive.google.com/drive/folders/1nutWEfVDLMc-x0GFgavIfWIWdKBs_poI?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <a className="resume-button" aria-label="Résumé" href="https://drive.google.com/drive/folders/1nutWEfVDLMc-x0GFgavIfWIWdKBs_poI?usp=sharing" target="_blank" rel="noopener noreferrer">
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />

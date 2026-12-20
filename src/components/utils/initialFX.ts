@@ -3,9 +3,12 @@ import gsap from "gsap";
 import { lenis } from "../Navbar";
 
 export function initialFX() {
+  const main = document.querySelector("main.main-body");
+  if (!main || main.classList.contains("main-active")) return;
+
   document.body.style.overflowY = "auto";
   lenis?.start();
-  document.getElementsByTagName("main")[0].classList.add("main-active");
+  main.classList.add("main-active");
   gsap.to("body", {
     backgroundColor: "#0b080c",
     duration: 0.5,

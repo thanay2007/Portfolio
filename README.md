@@ -2,7 +2,7 @@
 
 I'm an AI undergraduate at SVNIT and a full-stack developer. This portfolio brings together my web applications, applied machine learning projects, and research on movie recommendation systems. It also covers my work as Cloud Computing Lead at GDGC SVNIT and my hackathon results.
 
-[Résumé](https://drive.google.com/drive/folders/1nutWEfVDLMc-x0GFgavIfWIWdKBs_poI?usp=sharing) · [LinkedIn](https://www.linkedin.com/in/thanay-bodda-b0972b170/) · [GitHub](https://github.com/thanay2007)
+[Live portfolio](https://thanay-bodda-portfolio.vercel.app) · [Résumé](https://drive.google.com/drive/folders/1nutWEfVDLMc-x0GFgavIfWIWdKBs_poI?usp=sharing) · [LinkedIn](https://www.linkedin.com/in/thanay-bodda-b0972b170/) · [GitHub](https://github.com/thanay2007)
 
 ## Selected projects
 
@@ -14,7 +14,7 @@ I'm an AI undergraduate at SVNIT and a full-stack developer. This portfolio brin
 | [Omni](https://github.com/ArnavB11/recommender-systems) | Re-ranks movie recommendations to balance personalized novelty, serendipity, and fair exposure. |
 | [Verifex](https://github.com/thanay2007/Verifex) | Highlights possible edits in PDFs and images, and checks uploaded copies against signed issuer records. |
 
-The home page features a scroll-animated 3D character and a portrait layout on smaller screens. The full project gallery lives at `/myworks`. The `/play` page has a chess demo and a portfolio Q&A assistant.
+The home page features the same 3D character on desktop and mobile, with scroll animation on desktop. The full project gallery lives at `/myworks`. The `/play` page has a chess demo and a portfolio Q&A assistant.
 
 ## Run locally
 

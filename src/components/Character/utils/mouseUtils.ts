@@ -18,22 +18,6 @@ export const handleTouchMove = (
   setMousePosition(mouseX, mouseY);
 };
 
-export const handleTouchEnd = (
-  setMousePosition: (
-    x: number,
-    y: number,
-    interpolationX: number,
-    interpolationY: number
-  ) => void
-) => {
-  setTimeout(() => {
-    setMousePosition(0, 0, 0.03, 0.03);
-    setTimeout(() => {
-      setMousePosition(0, 0, 0.1, 0.2);
-    }, 1000);
-  }, 2000);
-};
-
 export const handleHeadRotation = (
   headBone: THREE.Object3D,
   mouseX: number,

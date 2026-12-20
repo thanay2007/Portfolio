@@ -1,36 +1,28 @@
 import { PropsWithChildren } from "react";
 import "./styles/Landing.css";
 import { config } from "../config";
+import SocialIcons from "./SocialIcons";
 
 const Landing = ({ children }: PropsWithChildren) => {
-  const nameParts = config.developer.fullName.split(" ");
-  const firstName = nameParts[0] || config.developer.name;
-  const lastName = nameParts.slice(1).join(" ") || "";
-
   return (
-    <>
-      <div className="landing-section" id="landingDiv">
-        <div className="landing-container">
-          <div className="landing-intro">
-            <h2>Hello! I'm</h2>
-            <h1>
-              {firstName.toUpperCase()}
-              {' '}
-              <br />
-              {lastName && <span>{lastName.toUpperCase()}</span>}
-            </h1>
-          </div>
-          <div className="landing-info">
-            <h2>{config.developer.title}</h2>
-          </div>
-          {/* Mobile photo - shows only on mobile when 3D character is hidden */}
-          <div className="mobile-photo">
-            <img src="/images/thanay.png" alt="Thanay Bodda" />
-          </div>
+    <div className="landing-section" id="landingDiv">
+      <div className="landing-container">
+        <div className="landing-intro">
+          <h2>Hello! I'm</h2>
+          <h1>{config.developer.fullName.toUpperCase()}</h1>
         </div>
-        {children}
+        <div className="landing-info">
+          <h2>{config.developer.title}</h2>
+        </div>
       </div>
-    </>
+      <div className="landing-visual" aria-hidden="true">
+        {children}
+        <div className="landing-fallback">
+          <img src="/images/character-still.webp" alt="" width="800" height="667" />
+        </div>
+      </div>
+      <SocialIcons />
+    </div>
   );
 };
 

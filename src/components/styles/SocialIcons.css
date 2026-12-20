@@ -65,7 +65,7 @@
 .resume-button:hover {
   color: #fff;
 }
-div.resume-button span {
+.resume-button span {
   color: #fff;
   font-size: 17px;
   margin-top: -1px;
@@ -96,8 +96,66 @@ div.resume-button span {
     font-size: 20px;
     line-height: 20px;
   }
-  div.resume-button span {
+  .resume-button span {
     font-size: 23px;
     margin-top: -1.5px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .icons-section {
+    grid-area: links;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: end;
+    margin-inline: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .social-icons {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    gap: 0;
+  }
+
+  .social-icons span {
+    width: auto;
+    height: auto;
+  }
+
+  .social-icons a {
+    position: static;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 19px;
+    transform: none;
+  }
+
+  .social-icons a:hover {
+    color: var(--accentColor);
+  }
+
+  .resume-button {
+    position: static;
+    min-height: 44px;
+    align-items: center;
+    gap: 7px;
+    color: #eae5ec;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    transform: none;
+  }
+
+  .resume-button span {
+    color: inherit;
+    font-size: 16px;
+    margin-top: 0;
   }
 }
