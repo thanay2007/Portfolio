@@ -38,7 +38,7 @@ const WorkImage = (props: Props) => {
             <MdArrowOutward />
           </div>
         )}
-        <img src={props.image} alt={props.link ? "" : props.alt} width={1120} height={701} />
+        <img src={props.image} alt={props.link ? "" : props.alt} width={1120} height={701} loading="lazy" decoding="async" />
         {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
       </a>
     </div>

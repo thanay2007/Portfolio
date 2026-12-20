@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const Work = () => {
   useEffect(() => {
     const media = gsap.matchMedia();
-    media.add("(min-width: 769px) and (min-height: 721px)", () => {
+    media.add("(min-width: 1025px) and (min-height: 721px)", () => {
       const track = document.querySelector<HTMLElement>(".work-flex")!;
       const last = track.lastElementChild as HTMLElement;
       const distance = () => Math.max(0, last.offsetLeft + last.offsetWidth - track.clientWidth);
@@ -34,20 +34,19 @@ const Work = () => {
   return (
     <div className="work-section" id="work">
       <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
-        </h2>
+        <div className="work-heading">
+          <h2>My <span>Work</span></h2>
+          <a href="/myworks" className="see-all-btn" data-cursor="disable">
+            See all works <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <div className="work-flex">
-          {config.projects.slice(0, 3).map((project, index) => (
+          {config.projects.filter((project) => project.featured).map((project) => (
             <div className="work-box" key={project.id}>
               <div className="work-info">
                 <div className="work-title">
-                  <h3>0{index + 1}</h3>
-
-                  <div>
-                    <h4>{project.title}</h4>
-                    <p>{project.category}</p>
-                  </div>
+                  <h3>{project.title}</h3>
+                  <p>{project.category}</p>
                 </div>
                 <p className="work-description">{project.description}</p>
                 <p className="work-technologies">{project.technologies}</p>
@@ -59,16 +58,6 @@ const Work = () => {
               />
             </div>
           ))}
-          {/* See All Works Button */}
-          <div className="work-box work-box-cta">
-            <div className="see-all-works">
-              <h3>Want to see more?</h3>
-              <p>Explore all of my projects and creations</p>
-              <a href="/myworks" className="see-all-btn" data-cursor="disable">
-                See All Works →
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </div>

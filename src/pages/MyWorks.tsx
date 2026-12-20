@@ -11,18 +11,16 @@ const MyWorks = () => {
         <h1>
           All <span>Works</span>
         </h1>
-        <p>A collection of all my projects and creations</p>
       </div>
 
       <div className="myworks-grid">
-        {config.projects.map((project, index) => (
+        {config.projects.map((project) => (
           <div className="myworks-card" key={project.id} data-cursor="disable">
-            <div className="myworks-card-number">0{index + 1}</div>
             <div className="myworks-card-image">
-              <img src={project.image} alt="" width={1120} height={701} />
+              <img src={project.image} alt="" width={1120} height={701} loading="lazy" decoding="async" />
             </div>
             <div className="myworks-card-info">
-              <h3>{project.title}</h3>
+              <h2>{project.title}</h2>
               <p className="myworks-card-category">{project.category}</p>
               <p className="myworks-card-description">{project.description}</p>
               <p className="myworks-card-tech">{project.technologies}</p>

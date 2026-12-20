@@ -89,19 +89,6 @@ const Play = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (game.turn() === 'b' && !game.isGameOver() && redoxchessRef.current) {
-      setEngineThinking(true);
-      redoxchessRef.current.setPosition(game.fen());
-      redoxchessRef.current.getBestMove((move) => {
-        const from = move.substring(0, 2) as Square;
-        const to = move.substring(2, 4) as Square;
-        makeMove(from, to);
-        setEngineThinking(false);
-      }, 12);
-    }
-  }, [game]);
-
   const getPieceAt = (square: Square): { type: PieceSymbol; color: Color } | null => {
     return game.get(square) || null;
   };
@@ -135,7 +122,7 @@ const Play = () => {
     }
   };
 
-  const makeMove = (from: Square, to: Square) => {
+  const makeMove = useCallback((from: Square, to: Square) => {
     try {
       const gameCopy = new Chess(game.fen());
       const move = gameCopy.move({ from, to, promotion: 'q' }); // Auto-promote to queen
@@ -168,7 +155,25 @@ const Play = () => {
       setSelectedSquare(null);
       setPossibleMoves([]);
     }
-  };
+  }, [game]);
+
+  useEffect(() => {
+    const engine = redoxchessRef.current;
+    if (game.turn() !== 'b' || game.isGameOver() || !engine) return;
+
+    let active = true;
+    setEngineThinking(true);
+    engine.setPosition(game.fen());
+    engine.getBestMove((move) => {
+      if (!active) return;
+      const from = move.substring(0, 2) as Square;
+      const to = move.substring(2, 4) as Square;
+      makeMove(from, to);
+      setEngineThinking(false);
+    }, 12);
+
+    return () => { active = false; };
+  }, [game, makeMove]);
 
   const resetGame = () => {
     setGame(new Chess());
@@ -179,6 +184,7 @@ const Play = () => {
     setCapturedBlack([]);
     setLastMove(null);
     setGameStatus("White's turn");
+    setEngineThinking(false);
     setBoardFlipped(false);
   };
 

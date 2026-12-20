@@ -3,11 +3,11 @@ import * as THREE from "three";
 import gsap from "gsap";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
-import { useLoading } from "../../context/LoadingProvider";
+import { useLoading } from "../../context/useLoading";
 import { handleMouseMove, handleHeadRotation, handleTouchMove } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
 import { setAllTimeline, setCharTimeline } from "../utils/GsapScroll";
-import { setProgress } from "../Loading";
+import { setProgress } from "../utils/loadingProgress";
 
 const desktopQuery = "(min-width: 1025px)";
 
@@ -41,7 +41,6 @@ const Scene = () => {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(14.5, 1, 0.1, 1000);
     camera.position.set(0, 13.1, 24.7);
-    camera.zoom = 1.1;
 
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     container.appendChild(renderer.domElement);
@@ -52,6 +51,7 @@ const Scene = () => {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, desktop.matches ? 2 : 1.5));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      camera.zoom = desktop.matches ? Math.min(1.1, camera.aspect * 0.65) : 1.1;
       camera.updateProjectionMatrix();
     };
     resize();

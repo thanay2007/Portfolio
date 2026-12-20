@@ -16,7 +16,7 @@ interface TimelineSectionProps {
   showFullPeriod?: boolean;
 }
 
-export const getDisplayYear = (period: string) => {
+const getDisplayYear = (period: string) => {
   if (period.includes("Present")) return "NOW";
   if (period.includes(" - ")) {
     return period.split(" - ")[0]; // Show start year for ranges

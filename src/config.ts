@@ -67,6 +67,7 @@ export const config = {
         {
             id: "sentinel",
             title: "Sentinel",
+            featured: true,
             category: "Applied AI / Multilingual NLP",
             technologies: "FastAPI, React, PyTorch, MuRIL, Gemini Live",
             image: "/images/sentinel-cover.webp",
@@ -74,13 +75,43 @@ export const config = {
             description: "Sentinel monitors sentiment across social media platforms in English, Hindi, Gujarati, Hinglish, and Gujlish. A multilingual voice assistant lets users ask questions and navigate the dashboard by speaking."
         },
         {
+            id: "stride",
+            title: "Stride",
+            featured: true,
+            category: "E-commerce / 3D Product Studio",
+            technologies: "Next.js, TypeScript, Neon Postgres, Python",
+            image: "/images/stride-cover.webp",
+            repository: "https://github.com/thanay2007/Stride",
+            description: "An India-focused footwear storefront with product customization, 360° previews, and a studio for building 3D models from product photos. The admin console manages the catalog, inventory, campaigns, and test orders."
+        },
+        {
+            id: "modelserve",
+            title: "ModelServe",
+            featured: true,
+            category: "ML Infrastructure / Inference",
+            technologies: "ONNX Runtime, FastAPI, Python, Next.js",
+            image: "/images/modelserve-cover.png",
+            repository: "https://github.com/thanay2007/ModelServe",
+            description: "Serves ONNX models over HTTP and batches compatible requests around their deadlines. A web console shows scheduling decisions, benchmarks, and predicted versus measured latency."
+        },
+        {
             id: "codelens",
             title: "CodeLens",
+            featured: true,
             category: "Developer Tools / Applied AI",
             technologies: "Next.js, TypeScript, Gemini, Groq, Pinecone, Mermaid",
             image: "/images/codelens-cover.webp",
             repository: "https://github.com/thanay2007/CodeLens",
             description: "Turns public GitHub repositories into interactive architecture diagrams, explorable file trees, and plain-language documentation. A retrieval-augmented chatbot answers questions using the repository’s source files."
+        },
+        {
+            id: "rail-relay",
+            title: "Rail Relay",
+            category: "Full-Stack / Travel Planning",
+            technologies: "React, TypeScript, FastAPI, AWS",
+            image: "/images/rail-relay-cover.webp",
+            repository: "https://github.com/MukheshTeja/AWS-FOGMODE",
+            description: "An installable railway journey planner for India. Compare direct trains and connecting journeys by travel time, estimated platform walks, and forecast visibility at each transfer."
         },
         {
             id: "rabuste",

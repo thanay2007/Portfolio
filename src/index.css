@@ -73,7 +73,7 @@ main {
   transition: 0.3s;
 }
 
-.main-active {
+.main-animated {
   opacity: 0;
   animation: fadeIn 1s 1;
   animation-fill-mode: forwards;

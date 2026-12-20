@@ -10,6 +10,7 @@ const Cursor = () => {
     const mousePos = { x: 0, y: 0 };
     const cursorPos = { x: 0, y: 0 };
     document.addEventListener("mousemove", (e) => {
+      cursor.classList.add("cursor-active");
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
     });

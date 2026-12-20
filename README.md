@@ -9,7 +9,10 @@ I'm an AI undergraduate at SVNIT and a full-stack developer. This portfolio brin
 | Project | What it does |
 | --- | --- |
 | [Sentinel](https://github.com/thanay2007/Sentinel) | Analyzes sentiment in social media posts across languages and includes a multilingual voice assistant. |
+| [Stride](https://github.com/thanay2007/Stride) | Combines a footwear storefront with 360° previews, 3D customization, and an admin console. |
+| [ModelServe](https://github.com/thanay2007/ModelServe) | Serves ONNX models with deadline-aware batching and tools for inspecting inference latency. |
 | [CodeLens](https://github.com/thanay2007/CodeLens) | Helps developers understand a repository through a file explorer, architecture diagrams, and source-grounded answers. |
+| [Rail Relay](https://github.com/MukheshTeja/AWS-FOGMODE) | Plans rail journeys in India and helps travelers compare transfer time, platform walks, and forecast visibility. |
 | [Rabuste](https://github.com/ArnavB11/GWOC-26-MOGS) | A café storefront with a menu, cart, simulated checkout, and an AI menu assistant. |
 | [Omni](https://github.com/ArnavB11/recommender-systems) | Re-ranks movie recommendations to balance personalized novelty, serendipity, and fair exposure. |
 | [Verifex](https://github.com/thanay2007/Verifex) | Highlights possible edits in PDFs and images, and checks uploaded copies against signed issuer records. |

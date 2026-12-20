@@ -1,5 +1,5 @@
 import { PropsWithChildren, useEffect } from "react";
-import { useLoading } from "../context/LoadingProvider";
+import { useLoading } from "../context/useLoading";
 import About from "./About";
 import Achievements from "./Achievements";
 import Career from "./Career";

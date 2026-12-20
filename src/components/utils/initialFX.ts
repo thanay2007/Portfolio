@@ -9,6 +9,12 @@ export function initialFX() {
   document.body.style.overflowY = "auto";
   lenis?.start();
   main.classList.add("main-active");
+  if (window.matchMedia("(max-width: 1024px), (prefers-reduced-motion: reduce)").matches) {
+    document.body.style.backgroundColor = "#0b080c";
+    return;
+  }
+
+  main.classList.add("main-animated");
   gsap.to("body", {
     backgroundColor: "#0b080c",
     duration: 0.5,

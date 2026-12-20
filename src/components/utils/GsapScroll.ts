@@ -1,39 +1,45 @@
 import * as THREE from "three";
 import gsap from "gsap";
 
+type StandardMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
+
+function isStandardMesh(object: THREE.Object3D | undefined): object is StandardMesh {
+  return object instanceof THREE.Mesh && object.material instanceof THREE.MeshStandardMaterial;
+}
+
 export function setCharTimeline(
   character: THREE.Object3D,
   camera: THREE.PerspectiveCamera,
   desktop: boolean
 ) {
-  let screenLight: any, monitor: any;
-  character.children.forEach((object: any) => {
-    if (object.name === "Plane004") {
-      object.children.forEach((child: any) => {
-        child.material.transparent = true;
-        child.material.opacity = 0;
-        if (child.material.name === "Material.027") {
-          monitor = child;
-          child.material.color.set("#FFFFFF");
-        }
+  let monitor: StandardMesh | undefined;
+  const monitorGroup = character.children.find((object) => object.name === "Plane004");
+  for (const child of monitorGroup?.children ?? []) {
+    if (!isStandardMesh(child)) continue;
+
+    child.material.transparent = true;
+    child.material.opacity = 0;
+    if (child.material.name === "Material.027") {
+      monitor = child;
+      child.material.color.set("#FFFFFF");
+    }
+  }
+
+  const screenLight = character.children.find((object) => object.name === "screenlight");
+  if (isStandardMesh(screenLight)) {
+    screenLight.material.transparent = true;
+    screenLight.material.opacity = 0;
+    screenLight.material.emissive.set("#C8BFFF");
+    if (desktop) {
+      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(screenLight.material, {
+        emissiveIntensity: () => Math.random() * 8,
+        duration: () => Math.random() * 0.6,
+        delay: () => Math.random() * 0.1,
       });
     }
-    if (object.name === "screenlight") {
-      object.material.transparent = true;
-      object.material.opacity = 0;
-      object.material.emissive.set("#C8BFFF");
-      if (desktop) {
-        gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
-          emissiveIntensity: () => Math.random() * 8,
-          duration: () => Math.random() * 0.6,
-          delay: () => Math.random() * 0.1,
-        });
-      }
-      screenLight = object;
-    }
-  });
+  }
   const neckBone = character.getObjectByName("spine005");
-  if (!desktop || !neckBone || !monitor || !screenLight) return;
+  if (!desktop || !neckBone || !monitor || !isStandardMesh(screenLight)) return;
   const tl1 = gsap.timeline({
     scrollTrigger: {
       trigger: ".landing-section",

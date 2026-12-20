@@ -7,6 +7,7 @@
   height: var(--size);
   border-radius: 50px;
   pointer-events: none;
+  visibility: hidden;
   z-index: 99;
   background-color: #e6c3ff;
   box-shadow: 0px 0px 30px 0px rgb(175, 131, 255);
@@ -23,11 +24,12 @@
 .cursor-disable {
   --size: 0px;
 }
-@media only screen and (min-width: 600px) {
-  .cursor-main {
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .cursor-main.cursor-active {
+    visibility: visible;
     --size: 50px;
   }
-  .cursor-disable {
+  .cursor-main.cursor-disable {
     --size: 0px;
   }
 }
